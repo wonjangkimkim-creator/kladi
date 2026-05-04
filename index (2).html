@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Kladi 체육대회 Final 이어달리기</title>
+<meta property="og:title" content="2026 Kladi 체육대회 Final 이어달리기">
+<meta property="og:description" content="7명 릴레이 · 미션 완료 후 계속 달리기">
+<meta name="description" content="2026 Kladi 체육대회 Final 이어달리기 — 7명 릴레이 미션 안내">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0D1117;color:#E6EDF3;font-family:'Noto Sans KR',sans-serif;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:36px 16px 60px}
+.hdr{text-align:center;margin-bottom:32px}
+.hdr .eye{display:inline-block;background:rgba(31,111,235,0.15);border:1px solid rgba(31,111,235,0.3);color:#58A6FF;font-size:11px;letter-spacing:3px;font-weight:700;padding:4px 14px;border-radius:100px;margin-bottom:14px}
+.hdr h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(28px,6vw,52px);line-height:1.1;margin-bottom:6px}
+.hdr h1 span{color:#58A6FF}
+.hdr p{color:#7D8590;font-size:14px}
+.court-box{background:#161B22;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px 16px 20px;margin-bottom:20px}
+svg#court{display:block;width:100%;max-width:780px;margin:0 auto}
+.info-box{background:#161B22;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 22px;margin-bottom:20px;min-height:80px;transition:border-color 0.25s}
+.ib-inner{display:flex;align-items:flex-start;gap:14px}
+.ib-icon{font-size:38px;line-height:1;flex-shrink:0;margin-top:2px}
+.ib-name{font-weight:700;font-size:17px;margin-bottom:6px}
+.ib-desc{font-size:13px;color:#7D8590;line-height:1.7}
+.ib-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#7D8590}
+.placeholder{color:#7D8590;font-size:14px;display:flex;align-items:center;gap:10px;padding:10px 0}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rn-btn{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#7D8590;font-family:'Black Han Sans',sans-serif;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.18s;outline:none}
+.rn-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.35);color:#E6EDF3}
+.rn-btn.active{transform:translateY(-2px);color:#0D1117;font-size:22px}
+.rn-btn[data-r="1"].active,.rn-btn[data-r="7"].active{background:#58A6FF;border-color:#58A6FF}
+.rn-btn[data-r="2"].active{background:#F78166;border-color:#F78166}
+.rn-btn[data-r="3"].active{background:#3FB950;border-color:#3FB950}
+.rn-btn[data-r="4"].active{background:#E3B341;border-color:#E3B341}
+.rn-btn[data-r="5"].active{background:#BC8CFF;border-color:#BC8CFF}
+.rn-btn[data-r="6"].active{background:#FF7BDA;border-color:#FF7BDA}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes pulseOut{0%{r:16;opacity:0.9}100%{r:36;opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="eye">2026 KLADI SPORTS DAY</div>
+  <h1>이어달리기 <span>Final</span></h1>
+  <p>아래 번호를 클릭하면 해당 주자의 동선이 표시됩니다</p>
+</div>
+
+<div class="court-box">
+<svg id="court" viewBox="0 0 760 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Court surface -->
+  <rect x="70" y="35" width="580" height="375" rx="6" fill="#1B5E4A"/>
+  <!-- Outer lines -->
+  <rect x="70" y="35" width="580" height="375" rx="6" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"/>
+  <!-- Singles lines -->
+  <line x1="70" y1="95" x2="650" y2="95" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+  <line x1="70" y1="350" x2="650" y2="350" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+  <!-- Center vertical -->
+  <line x1="360" y1="35" x2="360" y2="410" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+  <!-- Net -->
+  <line x1="70" y1="222" x2="650" y2="222" stroke="rgba(255,255,255,0.85)" stroke-width="3"/>
+  <!-- Service boxes -->
+  <line x1="70" y1="150" x2="360" y2="150" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <line x1="360" y1="150" x2="650" y2="150" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <line x1="70" y1="295" x2="360" y2="295" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <line x1="360" y1="295" x2="650" y2="295" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <!-- NET label -->
+  <text x="660" y="226" font-family="'Noto Sans KR',sans-serif" font-size="11" fill="rgba(255,255,255,0.35)">NET</text>
+  <!-- Court label -->
+  <text x="360" y="227" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" fill="rgba(255,255,255,0.15)">테니스 코트</text>
+
+  <!-- START dot (permanent) -->
+  <circle cx="70" cy="222" r="11" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/>
+  <text x="83" y="210" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#F59E0B" font-weight="700">출발/</text>
+  <text x="83" y="222" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="#F59E0B" font-weight="700">도착</text>
+
+  <!-- MISSION point (permanent) -->
+  <circle cx="650" cy="222" r="9" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+  <text x="658" y="219" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="rgba(255,255,255,0.4)">미션</text>
+  <text x="658" y="231" font-family="'Noto Sans KR',sans-serif" font-size="10" fill="rgba(255,255,255,0.4)">반환</text>
+
+  <!-- DYNAMIC CONTENT -->
+  <g id="dyn"></g>
+</svg>
+</div>
+
+<div class="info-box" id="infobox">
+  <div class="placeholder">
+    <span style="font-size:20px">&#9757;</span>
+    <span>아래 번호를 클릭하면 해당 주자의 동선과 미션이 표시됩니다</span>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="rn-btn" data-r="1" onclick="showRunner(1)">1</button>
+  <button class="rn-btn" data-r="2" onclick="showRunner(2)">2</button>
+  <button class="rn-btn" data-r="3" onclick="showRunner(3)">3</button>
+  <button class="rn-btn" data-r="4" onclick="showRunner(4)">4</button>
+  <button class="rn-btn" data-r="5" onclick="showRunner(5)">5</button>
+  <button class="rn-btn" data-r="6" onclick="showRunner(6)">6</button>
+  <button class="rn-btn" data-r="7" onclick="showRunner(7)">7</button>
+</div>
+
+</div>
+
+<script>
+// SVG coordinate reference:
+// Court outer rect: x=70,y=35, width=580, height=375  → right=650, bottom=410
+// Start/Finish: (70, 222)  = center of LEFT long side
+// Mission/Turn: (650, 222) = center of RIGHT long side
+// Full lap path (outside): (70,222)→(70,35)→(650,35)→(650,410)→(70,410)→(70,222)
+// Half lap out: (70,222)→(70,35)→(650,35)→(650,222)
+// Half lap return: (650,222)→(650,410)→(70,410)→(70,222)
+
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k,v]) => e.setAttribute(k, v));
+  return e;
+}
+
+function animPath(g, d, color, delay, dashed) {
+  const len = 2600;
+  const p = el('path', {
+    d, fill:'none', stroke: color,
+    'stroke-width': '4.5',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    opacity: '0.92',
+    'stroke-dasharray': dashed ? `${len} 0` : `${len}`,
+    'stroke-dashoffset': dashed ? '0' : `${len}`,
+    style: dashed
+      ? `stroke-dasharray:10 7;opacity:0.55;`
+      : `stroke-dasharray:${len};stroke-dashoffset:${len};animation:drawPath 4.5s ${delay}s ease forwards;`
+  });
+  g.appendChild(p);
+}
+
+function arrowLine(g, x1, y1, x2, y2, color) {
+  g.appendChild(el('line', {x1,y1,x2,y2, stroke:color, 'stroke-width':'3',
+    'marker-end':'url(#arrowhead)', opacity:'0.85'}));
+}
+
+function runnerDot(g, cx, cy, color) {
+  g.appendChild(el('circle', {cx, cy, r:13, fill:color, opacity:'0.2'}));
+  g.appendChild(el('circle', {cx, cy, r:7, fill:color}));
+  // pulse ring
+  const pr = el('circle', {cx, cy, r:7, fill:'none', stroke:color, 'stroke-width':'2',
+    style:'animation:pulseOut 1.2s ease-out infinite'});
+  g.appendChild(pr);
+}
+
+function missionBadge(g, cx, cy, emoji, label, color) {
+  g.appendChild(el('circle', {cx, cy, r:24, fill:'none', stroke:color,
+    'stroke-width':'2', 'stroke-dasharray':'6 3', opacity:'0.7'}));
+  g.appendChild(el('circle', {cx, cy, r:18, fill:'#0D1117', stroke:color, 'stroke-width':'2'}));
+  const fo = document.createElementNS(NS, 'foreignObject');
+  fo.setAttribute('x', cx-14); fo.setAttribute('y', cy-16);
+  fo.setAttribute('width','28'); fo.setAttribute('height','28');
+  fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:20px;text-align:center;line-height:28px">${emoji}</div>`;
+  g.appendChild(fo);
+  const t = el('text', {x:cx, y:cy+40, 'text-anchor':'middle',
+    'font-family':"'Noto Sans KR',sans-serif", 'font-size':'12', 'font-weight':'700', fill:color});
+  t.textContent=label;
+  g.appendChild(t);
+  const p2 = el('circle',{cx,cy,r:18,fill:'none',stroke:color,'stroke-width':'1.5',
+    style:'animation:pulseOut 1.4s ease-out infinite'});
+  g.appendChild(p2);
+}
+
+function spinCircles(g, cx, cy, color, label) {
+  [28,40,52].forEach((r,i)=>{
+    g.appendChild(el('circle',{cx,cy,r,fill:'none',stroke:color,
+      'stroke-width':'1.5','stroke-dasharray':'5 4',opacity:0.2+i*0.12}));
+  });
+  // curved spin arrow
+  const arc = el('path',{d:`M${cx},${cy-52} A52,52 0 1 1 ${cx-1},${cy-52}`,
+    fill:'none',stroke:color,'stroke-width':'2.5','stroke-dasharray':'7 4',
+    opacity:'0.75','marker-end':'url(#arrowhead)'});
+  g.appendChild(arc);
+  const t = el('text',{x:cx,y:cy-60,'text-anchor':'middle',
+    'font-family':"'Noto Sans KR',sans-serif",'font-size':'11','font-weight':'700',fill:color});
+  t.textContent=label;
+  g.appendChild(t);
+}
+
+const RUNNERS = {
+  1: {
+    color:'#58A6FF', icon:'👟',
+    name:'1번 주자 — 지압 슬리퍼 한 바퀴',
+    desc:'출발점에서 지압 슬리퍼를 신고 코트 라인 밖을 시계 방향으로 한 바퀴 완주합니다.',
+    tags:['풀 랩','지압 슬리퍼 착용','미션 없음'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,410 L70,410 L70,222',c,0);
+      setTimeout(()=>{
+        arrowLine(g,70,130,70,75,c);
+        arrowLine(g,310,35,420,35,c);
+        arrowLine(g,650,300,650,340,c);
+        arrowLine(g,310,410,200,410,c);
+        runnerDot(g,70,222,c);
+      },1800);
+    }
+  },
+  2: {
+    color:'#F78166', icon:'🐘',
+    name:'2번 주자 — 코끼리코 10바퀴 후 코트 한 바퀴',
+    desc:'출발점에서 먼저 코끼리코(이마에 손을 대고 빙빙 돌기)를 10바퀴 합니다. 어지러운 상태로 코트 라인 밖을 한 바퀴 완주합니다.',
+    tags:['출발 전 미션','코끼리코 ×10','풀 랩'],
+    draw(g,c){
+      spinCircles(g,70,222,c,'코끼리코 ×10');
+      setTimeout(()=>{
+        animPath(g,'M70,222 L70,35 L650,35 L650,410 L70,410 L70,222',c,0);
+        setTimeout(()=>{
+          arrowLine(g,70,130,70,75,c);
+          arrowLine(g,310,35,420,35,c);
+          arrowLine(g,650,300,650,340,c);
+          arrowLine(g,310,410,200,410,c);
+          runnerDot(g,70,222,c);
+        },2100);
+      },900);
+    }
+  },
+  3: {
+    color:'#3FB950', icon:'📝',
+    name:'3번 주자 — 포스트잇 제거 미션',
+    desc:'출발점에서 반 바퀴를 달려 반환점(오른쪽 중앙)에 도착합니다. 손을 사용하지 않고 얼굴로 포스트잇을 떼어낸 후, 나머지 반 바퀴를 달려 돌아옵니다.',
+    tags:['반환점 미션','손 사용 금지','얼굴로 제거'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,222',c,0);
+      arrowLine(g,70,128,70,73,c);
+      arrowLine(g,320,35,430,35,c);
+      setTimeout(()=>{
+        missionBadge(g,650,222,'📝','포스트잇 제거',c);
+        animPath(g,'M650,222 L650,410 L70,410 L70,222',c,0,false);
+        arrowLine(g,650,340,650,374,c);
+        arrowLine(g,310,410,200,410,c);
+        runnerDot(g,70,222,c);
+      },2700);
+    }
+  },
+  4: {
+    color:'#E3B341', icon:'🍿',
+    name:'4번 주자 — 과자 던져 받아먹기 미션',
+    desc:'출발점에서 반 바퀴를 달려 반환점에 도착합니다. 과자를 공중에 던져 입으로 받아먹어야 합니다. 성공하면 나머지 반 바퀴를 달립니다.',
+    tags:['반환점 미션','과자 던지기','입으로 받기'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,222',c,0);
+      arrowLine(g,70,128,70,73,c);
+      arrowLine(g,320,35,430,35,c);
+      setTimeout(()=>{
+        missionBadge(g,650,222,'🍿','과자 받아먹기',c);
+        animPath(g,'M650,222 L650,410 L70,410 L70,222',c,0,false);
+        arrowLine(g,650,340,650,374,c);
+        arrowLine(g,310,410,200,410,c);
+        runnerDot(g,70,222,c);
+      },2700);
+    }
+  },
+  5: {
+    color:'#BC8CFF', icon:'🪨',
+    name:'5번 주자 — 공기 미션',
+    desc:'출발점에서 반 바퀴를 달려 반환점에 도착합니다. 공기놀이 미션을 완료하면 나머지 반 바퀴를 달립니다.',
+    tags:['반환점 미션','공기놀이 완료'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,222',c,0);
+      arrowLine(g,70,128,70,73,c);
+      arrowLine(g,320,35,430,35,c);
+      setTimeout(()=>{
+        missionBadge(g,650,222,'🪨','공기 미션',c);
+        animPath(g,'M650,222 L650,410 L70,410 L70,222',c,0,false);
+        arrowLine(g,650,340,650,374,c);
+        arrowLine(g,310,410,200,410,c);
+        runnerDot(g,70,222,c);
+      },2700);
+    }
+  },
+  6: {
+    color:'#FF7BDA', icon:'🪅',
+    name:'6번 주자 — 제기 5번 차기 미션',
+    desc:'출발점에서 반 바퀴를 달려 반환점에 도착합니다. 제기를 연속 5번 차야 합니다. 성공하면 나머지 반 바퀴를 달립니다.',
+    tags:['반환점 미션','제기차기 ×5','연속 성공'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,222',c,0);
+      arrowLine(g,70,128,70,73,c);
+      arrowLine(g,320,35,430,35,c);
+      setTimeout(()=>{
+        missionBadge(g,650,222,'🪅','제기 ×5',c);
+        animPath(g,'M650,222 L650,410 L70,410 L70,222',c,0,false);
+        arrowLine(g,650,340,650,374,c);
+        arrowLine(g,310,410,200,410,c);
+        runnerDot(g,70,222,c);
+      },2700);
+    }
+  },
+  7: {
+    color:'#58A6FF', icon:'🏁',
+    name:'7번 주자 — 지압 슬리퍼 한 바퀴 (피니시)',
+    desc:'마지막 주자. 지압 슬리퍼를 신고 코트 라인 밖을 한 바퀴 완주하며 결승선을 통과합니다.',
+    tags:['풀 랩','지압 슬리퍼 착용','최종 피니시'],
+    draw(g,c){
+      animPath(g,'M70,222 L70,35 L650,35 L650,410 L70,410 L70,222',c,0);
+      setTimeout(()=>{
+        arrowLine(g,70,130,70,75,c);
+        arrowLine(g,310,35,420,35,c);
+        arrowLine(g,650,300,650,340,c);
+        arrowLine(g,310,410,200,410,c);
+        // Finish ribbon
+        g.appendChild(el('line',{x1:70,y1:195,x2:70,y2:248,
+          stroke:'#F59E0B','stroke-width':'5','stroke-dasharray':'8 4'}));
+        const ft=el('text',{x:84,y:245,'font-family':"'Black Han Sans',sans-serif",'font-size':'14',fill:'#F59E0B'});
+        ft.textContent='FINISH!'; g.appendChild(ft);
+        runnerDot(g,70,222,c);
+      },2100);
+    }
+  }
+};
+
+function showRunner(n) {
+  document.querySelectorAll('.rn-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.rn-btn[data-r="${n}"]`).classList.add('active');
+  const dyn = document.getElementById('dyn');
+  while(dyn.firstChild) dyn.removeChild(dyn.firstChild);
+  const r = RUNNERS[n];
+  r.draw(dyn, r.color);
+  const box = document.getElementById('infobox');
+  box.style.borderColor = r.color+'66';
+  box.innerHTML=`<div class="ib-inner">
+    <div class="ib-icon">${r.icon}</div>
+    <div>
+      <div class="ib-name" style="color:${r.color}">${r.name}</div>
+      <div class="ib-desc">${r.desc}</div>
+      <div class="ib-tags">${r.tags.map(t=>`<span class="tag" style="border-color:${r.color}55;color:${r.color}">${t}</span>`).join('')}</div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
